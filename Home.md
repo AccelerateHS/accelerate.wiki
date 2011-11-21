@@ -5,7 +5,7 @@
 <!-- there appears to be a bug in github flavoured markdown, such that links are not rendered correctly for the Home page. Work around this by writing explicit hrefs. *sigh* -->
 
  * [[Quick Tour]]
-  * <a href="Quick-Tour#availability">Availability</a>
+  * <a href="wiki/Quick-Tour#availability">Availability</a>
   * [Availability](Quick-Tour#wiki-availability)
   * [Installation](Quick-Tour#wiki-installation)
   * [Importing the library](Quick-Tour#wiki-importingthelibrary)
