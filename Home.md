@@ -6,11 +6,10 @@
 
  * [[Quick Tour]]
   * <a href="wiki/Quick-Tour#availability">Availability</a>
-  * [Availability](Quick-Tour#wiki-availability)
-  * [Installation](Quick-Tour#wiki-installation)
-  * [Importing the library](Quick-Tour#wiki-importingthelibrary)
-  * [Arrays, shapes, and indices](Quick-Tour#wiki-arraysshapesandindices)
-  * [Embedded arrays](Quick-Tour#wiki-embeddedarrays)
-  * [A stratified language](Quick-Tour#wiki-astratifiedlanguage)
-  * [Simple example](Quick-Tour#wiki-simpleexample)
+  * <a href="wiki/Quick-Tour#installation">Installation</a>
+  * <a href="wiki/Quick-Tour#importingthelibrary">Importing the library</a>
+  * <a href="wiki/Quick-Tour#arraysshapesandindices">Arrays, shapes, and indices</a>
+  * <a href="wiki/Quick-Tour#embeddedarrays">Embedded arrays</a>
+  * <a href="wiki/Quick-Tour#astratifiedlanguage">A stratified language</a>
+  * <a href="wiki/Quick-Tour#simpleexample">Simple example</a>
  * [[Troubleshooting]]
