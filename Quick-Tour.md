@@ -5,7 +5,7 @@ Accelerate is a multi-dimensional parallel array library for Haskell, with a num
   * Accelerate is a stratified language which separates array computations from scalar expressions at the type level
 
 
-<h2 id="availability">Availability</h2>
+<h2 name="availability">Availability</h2>
 
 The Accelerate package is currently available from:
 
