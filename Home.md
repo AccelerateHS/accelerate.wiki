@@ -9,11 +9,11 @@
   * [Arrays, shapes, and indices](wiki/Quick-Tour#wiki-arraysshapesandindices)
   * [Embedded arrays](wiki/Quick-Tour#wiki-embeddedarrays)
   * [A stratified language](wiki/Quick-Tour#wiki-astratifiedlanguage)
-  * [Simple example](wiki/Quick-Tour#wiki-simpleexample)
+  * [Example: dot product](wiki/Quick-Tour#wiki-simpleexample)
  * [[Shapes]]
  * [[Arrays]]
   * [Getting data in](wiki/Arrays#wiki-gettingdatain)
-  * [Generating random arrays](wiki/Arrays#wiki-generatingrandomarrays)
   * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
+  * [Example: generating random arrays](wiki/Arrays#wiki-generatingrandomarrays)
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importingandrunning)
