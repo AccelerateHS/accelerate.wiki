@@ -10,4 +10,9 @@
   * [Embedded arrays](wiki/Quick-Tour#wiki-embeddedarrays)
   * [A stratified language](wiki/Quick-Tour#wiki-astratifiedlanguage)
   * [Simple example](wiki/Quick-Tour#wiki-simpleexample)
+ * [[Shapes]]
+ * [[Arrays]]
+  * [Getting data in](wiki/Arrays#wiki-gettingdatain)
+  * [Generating random arrays](wiki/Arrays#wiki-generatingrandomarrays)
+  * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
  * [[Troubleshooting]]
