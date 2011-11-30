@@ -1,0 +1,1 @@
+TODO: working with shapes and indices on the host and device; lifting & indexing; caveats
