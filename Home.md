@@ -12,6 +12,7 @@
   * [Example: dot product](wiki/Quick-Tour#wiki-simpleexample)
  * [[Shapes]]
  * [[Arrays]]
+  * [Array types](wiki/Arrays#wiki-arraytypes)
   * [Getting data in](wiki/Arrays#wiki-gettingdatain)
   * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
  * [[Troubleshooting]]
