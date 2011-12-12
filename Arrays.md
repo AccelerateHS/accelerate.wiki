@@ -20,7 +20,8 @@ help the type checker along, unless this can be deduced from the surrounding
 context.
 
 ```
-Prelude Data.Array.Accelerate> fromList (Z:.10) [0..]
+Prelude Data.Array.Accelerate
+> fromList (Z:.10) [0..]
 
 <interactive>:0:1:
     No instance for (Shape (Z :. head0))
@@ -30,7 +31,8 @@ Prelude Data.Array.Accelerate> fromList (Z:.10) [0..]
     In an equation for `it': it = fromList (Z :. 10) [0 .. ]
 (0.00 secs, 1653448 bytes)
 
-Prelude Data.Array.Accelerate> fromList (Z:.10) [0..] :: Array DIM1 Float
+Prelude Data.Array.Accelerate
+> fromList (Z:.10) [0..] :: Array DIM1 Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
@@ -40,7 +42,8 @@ persist and ye shall be rewarded.
 We can also generate multidimensional arrays in this fashion
 
 ```
-Prelude Data.Array.Accelerate> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
+Prelude Data.Array.Accelerate
+> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
@@ -49,6 +52,58 @@ first row consisting entirely 1's and the second row of 2's.
 
 
 ### Converting form `Data.IArray`
+
+Similarly, we can convert immutable arrays directly to Accelerate arrays using
+the following function:
+
+```haskell
+fromIArray
+  :: (IArray a e,
+      Ix ix,
+      Shape sh,
+      Elt ix,
+      Elt e,
+      Data.Array.Accelerate.Array.Sugar.EltRepr ix
+        ~
+      Data.Array.Accelerate.Array.Sugar.EltRepr sh) =>
+     a ix e -> A.Array sh e
+```
+
+This has a scary type signature, because it mentions some Accelerate internals
+that we can't get our hands on --- the `EltRepr` type equality ensures the
+dimensionality of the input `IArray` and output Accelerate array match.
+
+In practice satisfying this type signature is quite simple; namely the index
+type `Ix` of our input array must be an `Int`, or a tuple of `Int`'s for
+multidimensional arrays.
+
+```
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> let vec = listArray (0,9) [0..] :: UArray Int Float
+
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> vec
+array (0,9) [(0,0.0),(1,1.0),(2,2.0),(3,3.0),(4,4.0),(5,5.0),(6,6.0),(7,7.0),(8,8.0),(9,9.0)]
+
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> fromIArary vec :: Vector Float
+Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
+```
+
+Similarly, we can convert multidimensional arrays
+
+```
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
+
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> fromIArray mat :: A.Array DIM2 Int
+Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
+```
+
+Note that index ranges for `IArray`'s are inclusive in the first and last index,
+whereas accelerate uses an exclusive final index.
+
 
 ### Converting from `Data.Vector`
 
