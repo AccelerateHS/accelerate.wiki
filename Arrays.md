@@ -24,7 +24,7 @@ For example, to fill an array we:
  * destructively update the cells using a generator function
  * freeze the array and convert to an Accelerate array
 
-```Haskell
+```haskell
 {-# LANGUAGE BangPatterns, FlexibleContexts, ScopedTypeVariables #-}
 
 import System.Random.MWC
