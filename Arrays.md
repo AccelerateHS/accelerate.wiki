@@ -20,9 +20,9 @@ using data from the outside world.
 
 For example, to fill an array we:
 
- * allocate an empty mutable array of size `n`
+ * allocate an empty mutable `IArray` of size `n`
  * destructively update the cells using a generator function
- * freeze the array and convert to an Accelerate array
+ * freeze the `IArray` and convert to an Accelerate array
 
 Here we initialise a mutable unboxed vector, fill it with randomly generated
 values, then convert the result into an Accelerate array.
