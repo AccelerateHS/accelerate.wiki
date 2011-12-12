@@ -44,7 +44,7 @@ randoms gen n = do
   return $ A.fromIArray m'
   where
     fill :: IOUArray Int e -> Int -> IO (UArray Int e)
-    fill m i
+    fill !m !i
       | i < n     = do v <- uniform gen
                        M.writeArray m i v
                        fill m (i+1)
