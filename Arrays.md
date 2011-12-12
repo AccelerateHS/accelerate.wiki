@@ -90,7 +90,7 @@ fromIArray
 ```
 
 This has a scary type signature, because it mentions some Accelerate internals
-that we can't get our hands on --- the `EltRepr` type equality ensures the
+that we can't get our hands on. The `EltRepr` type equality ensures the
 dimensionality of the input `IArray` and output Accelerate array match.
 
 In practice satisfying this type signature is quite simple; namely the index
