@@ -29,7 +29,6 @@ Prelude Data.Array.Accelerate
     Possible fix: add an instance declaration for (Shape (Z :. head0))
     In the expression: fromList (Z :. 10) [0 .. ]
     In an equation for `it': it = fromList (Z :. 10) [0 .. ]
-(0.00 secs, 1653448 bytes)
 
 Prelude Data.Array.Accelerate
 > fromList (Z:.10) [0..] :: Array DIM1 Float
@@ -77,6 +76,8 @@ In practice satisfying this type signature is quite simple; namely the index
 type `Ix` of our input array must be an `Int`, or a tuple of `Int`'s for
 multidimensional arrays.
 
+To convert a one-dimensional `IArray`:
+
 ```
 Prelude Data.Array.Unboxed Data.Array.Accelerate
 > let vec = listArray (0,9) [0..] :: UArray Int Float
@@ -90,7 +91,7 @@ Prelude Data.Array.Unboxed Data.Array.Accelerate
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
-Similarly, we can convert multidimensional arrays
+Similarly, we can convert multidimensional arrays:
 
 ```
 Prelude Data.Array.Unboxed Data.Array.Accelerate
@@ -102,7 +103,7 @@ Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
 Note that index ranges for `IArray`'s are inclusive in the first and last index,
-whereas accelerate uses an exclusive final index.
+whereas Accelerate uses an exclusive final index.
 
 
 ### Converting from `Data.Vector`
