@@ -19,7 +19,7 @@ Note that we will often need to add an explicit type signature to our arrays to
 help the type checker along, unless this can be deduced from the surrounding
 context.
 
-```haskell
+```
 Prelude Data.Array.Accelerate> fromList (Z:.10) [0..]
 
 <interactive>:0:1:
@@ -39,9 +39,8 @@ persist and ye shall be rewarded.
 
 We can also generate multidimensional arrays in this fashion
 
-```haskell
-Prelude Data.Array.Accelerate
-> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
+```
+Prelude Data.Array.Accelerate> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
 ```
 
 This creates a two-dimensional array with two rows of five elements each, the
