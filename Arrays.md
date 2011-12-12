@@ -98,7 +98,7 @@ Prelude Data.Array.Unboxed Data.Array.Accelerate
 > let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
 
 Prelude Data.Array.Unboxed Data.Array.Accelerate
-> fromIArray mat :: A.Array DIM2 Int
+> fromIArray mat :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
