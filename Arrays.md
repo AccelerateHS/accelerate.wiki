@@ -4,6 +4,50 @@ This section covers ways in which to build arrays for use in Accelerate.
 
 ### Converting from lists
 
+You can create Accelerate arrays in many ways, for example, from a regular
+Haskell list using the following function:
+
+```haskell
+fromList :: (Shape sh, Elt e) => sh -> [e] -> Array sh e
+```
+
+This will generate a multidimensional array by consuming elements from the list
+and adding them to the array in row-major order --- that is, the right-most
+index of the `Shape` type will change most rapidly.
+
+Note that we will often need to add an explicit type signature to our arrays to
+help the type checker along, unless this can be deduced from the surrounding
+context.
+
+```haskell
+Prelude Data.Array.Accelerate> fromList (Z:.10) [0..]
+
+<interactive>:0:1:
+    No instance for (Shape (Z :. head0))
+      arising from a use of `fromList'
+    Possible fix: add an instance declaration for (Shape (Z :. head0))
+    In the expression: fromList (Z :. 10) [0 .. ]
+    In an equation for `it': it = fromList (Z :. 10) [0 .. ]
+(0.00 secs, 1653448 bytes)
+
+Prelude Data.Array.Accelerate> fromList (Z:.10) [0..] :: Array DIM1 Float
+Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
+```
+
+Accelerate will often attempt to intimidate you with scary type errors, but
+persist and ye shall be rewarded.
+
+We can also generate multidimensional arrays in this fashion
+
+```haskell
+Prelude Data.Array.Accelerate
+> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
+```
+
+This creates a two-dimensional array with two rows of five elements each, the
+first row consisting entirely 1's and the second row of 2's.
+
+
 ### Converting form `Data.IArray`
 
 ### Converting from `Data.Vector`
