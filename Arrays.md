@@ -1,5 +1,26 @@
 This section covers ways in which to build arrays for use in Accelerate.
 
+<h2 name="arraytypes">Array types</h2>
+
+Accelerate supports as array elements only simple atomic types, and tuples
+thereof. These element types can be stored efficiently in memory as consecutive
+memory slots without pointers. This feature is important to support backend
+implementations on exotic hardware, such as `accelerate-cuda`.
+
+The supported array element types are members of the `Elt` class, including:
+
+ * ()
+ * Z (for storing multidimensional array indices)
+ * Int, Int8, Int16, Int32, Int64
+ * Word, Word8, Word16, Word32, Word64
+ * Float
+ * Double
+ * Char
+ * Bool
+ * Tuple types up to 9-tuples, where the elements themselves are in `Elt`
+   (this includes nested tuples)
+
+
 <h2 name="gettingdatain">Getting data in</h2>
 
 ### Converting from lists
