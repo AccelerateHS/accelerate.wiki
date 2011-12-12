@@ -41,6 +41,7 @@ We can also generate multidimensional arrays in this fashion
 
 ```
 Prelude Data.Array.Accelerate> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
+Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
 This creates a two-dimensional array with two rows of five elements each, the
