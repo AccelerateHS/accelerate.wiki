@@ -14,6 +14,5 @@
  * [[Arrays]]
   * [Getting data in](wiki/Arrays#wiki-gettingdatain)
   * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
-  * [Example: generating random arrays](wiki/Arrays#wiki-generatingrandomarrays)
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importingandrunning)
