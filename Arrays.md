@@ -24,6 +24,9 @@ For example, to fill an array we:
  * destructively update the cells using a generator function
  * freeze the array and convert to an Accelerate array
 
+Here we initialise a mutable unboxed vector, fill it with randomly generated
+values, then convert the result into an Accelerate array.
+
 ```haskell
 {-# LANGUAGE BangPatterns, FlexibleContexts, ScopedTypeVariables #-}
 
@@ -50,10 +53,6 @@ randoms gen n = do
                        fill m (i+1)
       | otherwise = M.unsafeFreeze m
 ```
-
-Here we initialise a mutable unboxed vector, and fill it with randomly generated
-values.
-
 
 <h2 name="lowlevelconversions">Low-level conversions</h2>
 
