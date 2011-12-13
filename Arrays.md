@@ -95,7 +95,7 @@ dimensionality of the input `IArray` and output Accelerate array match.
 
 In practice satisfying this type signature is quite simple; namely the index
 type `Ix` of our input array must be an `Int`, or a tuple of `Int`'s for
-multidimensional arrays.
+multidimensional arrays. For singleton arrays, use index type `()'.
 
 To convert a one-dimensional `IArray`:
 
@@ -121,6 +121,17 @@ Prelude Data.Array.Unboxed Data.Array.Accelerate
 Prelude Data.Array.Unboxed Data.Array.Accelerate
 > fromIArray mat :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
+```
+
+as well as singleton arrays:
+
+```
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> let unit = listArray ((),()) [42] :: UArray () Int
+
+Prelude Data.Array.Unboxed Data.Array.Accelerate
+> fromIArray unit :: Scalar Int
+Array Z [42]
 ```
 
 Note that index ranges for `IArray`'s are inclusive in the first and last index,
