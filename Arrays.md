@@ -186,6 +186,10 @@ randoms gen n = do
       | otherwise = M.unsafeFreeze m
 ```
 
+Note that in this example you will want to compile with optimisations, otherwise
+`unsafeFreeze` will lead to stack overflow for large arrays.
+
+
 <h2 name="lowlevelconversions">Low-level conversions</h2>
 
 TODO: using the `accelerate-io` package to read from pointers and ByteStrings.
