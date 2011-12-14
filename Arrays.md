@@ -10,7 +10,7 @@ implementations on exotic hardware, such as `accelerate-cuda`.
 The supported array element types are members of the `Elt` class, including:
 
  * ()
- * Z (for storing multidimensional array indices)
+ * Shapes and array indices
  * Int, Int8, Int16, Int32, Int64
  * Word, Word8, Word16, Word32, Word64
  * Float
