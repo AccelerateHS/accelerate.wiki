@@ -10,7 +10,7 @@ Accelerate is a multi-dimensional parallel array library for Haskell, with a num
 The Accelerate package is currently available from:
 
   * [Hackage](http://hackage.haskell.org/package/accelerate): stable releases
-  * [GitHub](https://github.com/mchakravarty/accelerate): main development branch; get it via the website or with `git clone https://github.com/mchakravarty/accelerate.git`
+  * [GitHub](https://github.com/AccelerateHS/accelerate): main development branch; get it via the website or with `git clone git://github.com/AccelerateHS/accelerate.git`
 
 
 <h2 name="installation">Installation</h2>
@@ -44,7 +44,7 @@ Once the bindings are are in place, installing Accelerate itself should then pro
 
     $ cabal install accelerate-cuda
 
-If you are feeling adventurous, or would like to contribute, download and install the latest [source](https://github.com/mchakravarty/accelerate) release instead.
+If you are feeling adventurous, or would like to contribute, download and install the latest [source](https://github.com/AccelerateHS/accelerate) release instead.
 
 <!-- TLM: upload a new version to hackage soon... -->
 
