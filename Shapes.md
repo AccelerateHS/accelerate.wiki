@@ -1,10 +1,4 @@
-Operations in Accelerate take the form of collective operations over arrays:
-
-```haskell
-data Array sh e
-```
-
-The Array type has two type parameters; `sh` is the _shape_ of the array, the number of dimensions; and `e` to represent the _element type_ of the array, such as `Int` or `Float`. Before we can get started manipulating arrays, we need to grasp Accelerate's notion of array shape. Much like the Repa library, Accelerate arrays are parameterised via a type which determines the dimension of the array and the type of the index.
+Operations in Accelerate take the form of collective operations over arrays of the type `Array sh e`. The Array type has two type parameters; `sh` is the _shape_ of the array, the number of dimensions; and `e` to represent the _element type_ of the array, such as `Int` or `Float`. Before we can get started manipulating arrays, we need to grasp Accelerate's notion of array shape. Much like the Repa library, Accelerate arrays are parameterised via a type which determines the dimension of the array and the type of the index.
 
 Shape types, and multi-dimensional array indices, are built somewhat like lists (technically, a _heterogenous snoc list_):
 
@@ -47,4 +41,5 @@ type Array DIM0 e = Scalar e
 type Array DIM1 e = Vector e
 ```
 
-TODO: working with shapes and indices on the host and device; lifting & indexing; caveats
+
+TODO: working with shapes and indices on the host and device; lifting & indexing; caveats. Most of this requires the full language, but maybe we could move the 'fromList' examples here.
