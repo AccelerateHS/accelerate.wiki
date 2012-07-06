@@ -3,17 +3,17 @@
 `Data.Array.Accelerate` defines an embedded language of array computations for high-performance computing in Haskell. Computations on regular, multi-dimensional arrays are expressed in the form of parameterised collective operations such as maps, reductions, and permutations. These computations are online-compiled and executed on a range of architectures.
 
  * [[Quick Tour]]
-  * [Availability](wiki/Quick-Tour#wiki-availability)
-  * [Installation](wiki/Quick-Tour#wiki-installation)
-  * [Importing the library](wiki/Quick-Tour#wiki-importingthelibrary)
-  * [Arrays, shapes, and indices](wiki/Quick-Tour#wiki-arraysshapesandindices)
-  * [Embedded arrays](wiki/Quick-Tour#wiki-embeddedarrays)
-  * [A stratified language](wiki/Quick-Tour#wiki-astratifiedlanguage)
-  * [Example: dot product](wiki/Quick-Tour#wiki-simpleexample)
+  * [Availability](Quick-Tour#wiki-availability)
+  * [Installation](Quick-Tour#wiki-installation)
+  * [Importing the library](Quick-Tour#wiki-importing-the-library)
+  * [Arrays, shapes, and indices](Quick-Tour#wiki-arrays-shapes-and-indices)
+  * [Embedded arrays](Quick-Tour#wiki-embedded-arrays)
+  * [A stratified language](Quick-Tour#wiki-a-stratified-language)
+  * [Example: dot product](Quick-Tour#wiki-simple-example)
  * [[Shapes]]
  * [[Arrays]]
-  * [Array types](wiki/Arrays#wiki-arraytypes)
-  * [Getting data in](wiki/Arrays#wiki-gettingdatain)
-  * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
+  * [Array types](Arrays#wiki-array-types)
+  * [Getting data in](Arrays#wiki-getting-data-in)
+  * [Low-level conversions](Arrays#wiki-low-level-conversions)
  * [[Troubleshooting]]
-  * [Importing and running](wiki/Troubleshooting#wiki-importingandrunning)
+  * [Importing and running](Troubleshooting#wiki-importing-and-running)
