@@ -51,7 +51,7 @@ If you are feeling adventurous, or would like to contribute, download and instal
 
 <h2 name="importingthelibrary">Importing the library</h2>
 
-When using Accelerate, you need to import both the base library as well as a backend implementation. Writing functions in Accelerate corresponds to building expressions that reflect a computation that will yield a result once executed by a specific backend.
+When using Accelerate, you need to import both the base library as well as a backend implementation. Writing functions in Accelerate corresponds to building expressions that reflect a computation that will yield a result once executed by a specific backend. When you program using Accelerate, you are writing a Haskell program that _generates a CUDA program_, which is compiled using NVIDIA's compiler, loaded onto the GPU, and executed. However, in many respects it looks just like a Haskell program.
 
 ```haskell
 import qualified Data.Array.Accelerate          as Acc
