@@ -5,15 +5,15 @@
  * [[Quick Tour]]
   * [Availability](wiki/Quick-Tour#wiki-availability)
   * [Installation](wiki/Quick-Tour#wiki-installation)
-  * [Importing the library](wiki/Quick-Tour#wiki-importingthelibrary)
-  * [Arrays, shapes, and indices](wiki/Quick-Tour#wiki-arraysshapesandindices)
-  * [Embedded arrays](wiki/Quick-Tour#wiki-embeddedarrays)
-  * [A stratified language](wiki/Quick-Tour#wiki-astratifiedlanguage)
-  * [Example: dot product](wiki/Quick-Tour#wiki-simpleexample)
+  * [Importing the library](wiki/Quick-Tour#wiki-importing-the-library)
+  * [Arrays, shapes, and indices](wiki/Quick-Tour#wiki-arrays-shapes-and-indices)
+  * [Embedded arrays](wiki/Quick-Tour#wiki-embedded-arrays)
+  * [A stratified language](wiki/Quick-Tour#wiki-a-stratified-language)
+  * [Example: dot product](wiki/Quick-Tour#wiki-simple-example)
  * [[Shapes]]
  * [[Arrays]]
-  * [Array types](wiki/Arrays#wiki-arraytypes)
-  * [Getting data in](wiki/Arrays#wiki-gettingdatain)
-  * [Low-level conversions](wiki/Arrays#wiki-lowlevelconversions)
+  * [Array types](wiki/Arrays#wiki-array-types)
+  * [Getting data in](wiki/Arrays#wiki-getting-data-in)
+  * [Low-level conversions](wiki/Arrays#wiki-low-level-conversions)
  * [[Troubleshooting]]
-  * [Importing and running](wiki/Troubleshooting#wiki-importingandrunning)
+  * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
