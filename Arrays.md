@@ -1,6 +1,6 @@
 This section covers ways in which to build arrays for use in Accelerate.
 
-<h2 name="arraytypes">Array types</h2>
+<h2><a name="array-types" class="anchor" href="#array-types"><span class="mini-icon mini-icon-link"></span></a>Array types</h2>
 
 Accelerate supports as array elements only simple atomic types, and tuples
 thereof. These element types can be stored efficiently in memory as consecutive
@@ -21,7 +21,7 @@ The supported array element types are members of the `Elt` class, including:
    (this includes nested tuples)
 
 
-<h2 name="gettingdatain">Getting data in</h2>
+<h2><a name="getting-data-in" class="anchor" href="#getting-data-in"><span class="mini-icon mini-icon-link"></span></a>Getting data in</h2>
 
 ### Converting from lists
 
@@ -140,6 +140,8 @@ whereas Accelerate uses an exclusive final index.
 
 ### Converting from `Data.Vector`
 
+### Convertiong from `Data.Array.Repa`
+
 ### Impure arrays
 
 On the Haskell side, arrays can be created and operated on in a mutable fashion,
@@ -190,6 +192,6 @@ Note that in this example you will want to compile with optimisations, otherwise
 `unsafeFreeze` will lead to stack overflow for large arrays.
 
 
-<h2 name="lowlevelconversions">Low-level conversions</h2>
+<h2><a name="low-level-conversions" class="anchor" href="#low-level-conversions"><span class="mini-icon mini-icon-link"></span></a>Low-level conversions</h2>
 
 TODO: using the `accelerate-io` package to read from pointers and ByteStrings.
