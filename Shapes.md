@@ -32,7 +32,7 @@ This style is used to construct both the _type_ and _value_ of a shape. For exam
 ```haskell
 sh :: Z :. Int
 sh =  Z :. 10
-``` 
+```
 
 There are also some handy type synonyms available:
 
