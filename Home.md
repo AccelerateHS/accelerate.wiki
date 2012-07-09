@@ -17,3 +17,4 @@
   * [Low-level conversions](wiki/Arrays#wiki-low-level-conversions)
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
+ * [[Developer's Guide]]
