@@ -15,6 +15,7 @@
   * [Array types](wiki/Arrays#wiki-array-types)
   * [Getting data in](wiki/Arrays#wiki-getting-data-in)
   * [Low-level conversions](wiki/Arrays#wiki-low-level-conversions)
+ * [[The Accelerate language]]
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
  * [[Developer's Guide]]
