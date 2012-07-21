@@ -2,10 +2,7 @@ This section covers ways in which to input and build arrays. Programming in Acce
 
 <h2><a name="array-types" class="anchor" href="#array-types"><span class="mini-icon mini-icon-link"></span></a>Array types</h2>
 
-Accelerate supports as array elements only simple atomic types, and tuples
-thereof. These element types can be stored efficiently in memory as consecutive
-memory slots without pointers. This feature is important to support backend
-implementations on exotic hardware, such as [accelerate-cuda](https://github.com/AccelerateHS/accelerate-cuda).
+Accelerate supports as array elements only simple atomic types, and tuples thereof. These element types can be stored efficiently in memory as consecutive memory slots without pointers. This feature is important to support backend implementations on exotic hardware, such as [accelerate-cuda](https://github.com/AccelerateHS/accelerate-cuda).
 
 The supported array element types are members of the `Elt` class, including:
 
@@ -36,7 +33,7 @@ fromList :: (Shape sh, Elt e) => sh -> [e] -> Array sh e
 
 This will generate a multidimensional array by consuming elements from the list and adding them to the array in row-major order --- that is, the right-most index of the `Shape` type will change most rapidly.
 
-Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`. This module exposes all of the functions used to construct programs in Accelerate, including the `fromList` function and constructors for `Shape`s. Lets try and create a vector (one-dimensional array) containing ten elements.
+Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`. This module exposes all of the functions used to construct programs in Accelerate, including the `fromList` function and constructors for `Shape`. Lets try and create a vector (one-dimensional array) containing ten elements.
 
 ```disable
 ghci> fromList (Z:.10) [1..10]
@@ -145,7 +142,7 @@ ghci> fromIArray mat :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
-Similarly we can convert a singleton array, where the indexing type of the `IArray` is `()`.
+At a final example, we can also convert a singleton array, where the indexing type of the `IArray` is `()`.
 
 ```
 ghci> let unit = listArray ((),()) [42] :: UArray () Int
