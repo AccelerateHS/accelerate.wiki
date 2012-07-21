@@ -62,7 +62,27 @@ ghci> fromList (Z:.3:.5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] :: Array DIM2 Int
 Array (Z :. 3 :. 5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 ```
 
-This creates a two-dimensional array with three rows of five elements each, by filling elements from the list along the rightmost dimension of the shape first. Internally, the array is really just a vector, and the shape `(Z :. 3 :.5)` tells Accelerate how to interpret the indices.
+This creates a two-dimensional array with three rows of five elements each, by filling elements from the list along the rightmost dimension of the shape first.
+
+<center>
+[[/images/matrix.png|width=300px]]
+</center>
+
+We can also index a specific element out of the array. Note that array indices start counting from zero!
+
+```
+ghci> let mat = fromList (Z:.3:.5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] :: Array DIM2 Int
+ghci> indexArray mat (Z:.2:.1)
+12
+```
+
+<center>
+[[/images/matrix-Z21.png|width=300px]]
+</center>
+
+We can even change the shape of an array without changing its representation. For example, change the 3x5 array above into a 5x3 array. This operation is part of the full Accelerate DSL, however, so we shall leave that until later.
+
+Of course, internally the array is really just a vector, and the shape `(Z :. 3 :. 5)` tells Accelerate how to interpret the indices.
 
 
 ### Converting from `Data.IArray`
