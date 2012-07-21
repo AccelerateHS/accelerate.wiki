@@ -21,7 +21,7 @@ The supported array element types are members of the `Elt` class, including:
    (this includes nested tuples)
 
 
-Note that Array is not an allowable element type. There are no nested arrays in Accelerate, regular arrays only!
+Note that `Array` itself is not an allowable element type. There are no nested arrays in Accelerate, regular arrays only!
 
 
 <h2><a name="getting-data-in" class="anchor" href="#getting-data-in"><span class="mini-icon mini-icon-link"></span></a>Getting data in</h2>
@@ -89,7 +89,7 @@ Of course, internally the array is really just a vector, and the shape `(Z :. 3 
 
 In a similar manner, we can create an array of, possibly nested, tuples.
 
-```
+```disable
 ghci> fromList (Z:.2:.3) $ Prelude.zip [1..] ['a'..] :: Array DIM2 (Int,Char)
 Array (Z :. 2 :. 3) [(1,'a'),(2,'b'),(3,'c'),(4,'d'),(5,'e'),(6,'f')]
 ```
