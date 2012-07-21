@@ -41,5 +41,4 @@ type Array DIM0 e = Scalar e
 type Array DIM1 e = Vector e
 ```
 
-
-TODO: working with shapes and indices on the host and device; lifting & indexing; caveats. Most of this requires the full language, but maybe we could move the 'fromList' examples here.
+In the next section, we will further see how to use shapes when we discuss operations for inputting array data, before moving onto the Accelerate DSL itself.
