@@ -10,4 +10,4 @@ AST
 
 Exercises
   * marshalling data (weak hash tables)
-  * Traversing the AST, adding information to nodes using the PreOpenX trick.
+  * Traversing the AST, adding information to nodes using the knot-tying trick.
