@@ -21,6 +21,9 @@ The supported array element types are members of the `Elt` class, including:
    (this includes nested tuples)
 
 
+Note that Array is not an allowable element type. There are no nested arrays in Accelerate, regular arrays only!
+
+
 <h2><a name="getting-data-in" class="anchor" href="#getting-data-in"><span class="mini-icon mini-icon-link"></span></a>Getting data in</h2>
 
 ### Converting from lists
@@ -58,7 +61,7 @@ Accelerate will often attempt to intimidate you with scary type errors, but pers
 Okay, so we have made a vector. We can also generate multidimensional arrays in this fashion, so let's try a matrix:
 
 ```
-ghci> fromList (Z:.3:.5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] :: Array DIM2 Int
+ghci> fromList (Z:.3:.5) [1..] :: Array DIM2 Int
 Array (Z :. 3 :. 5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 ```
 
@@ -71,7 +74,7 @@ This creates a two-dimensional array with three rows of five elements each, by f
 We can also index a specific element out of the array. Note that array indices start counting from zero!
 
 ```
-ghci> let mat = fromList (Z:.3:.5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] :: Array DIM2 Int
+ghci> let mat = fromList (Z:.3:.5) [1..] :: Array DIM2 Int
 ghci> indexArray mat (Z:.2:.1)
 12
 ```
@@ -83,6 +86,15 @@ ghci> indexArray mat (Z:.2:.1)
 We can even change the shape of an array without changing its representation. For example, change the 3x5 array above into a 5x3 array. This operation is part of the full Accelerate DSL, however, so we shall leave that until later.
 
 Of course, internally the array is really just a vector, and the shape `(Z :. 3 :. 5)` tells Accelerate how to interpret the indices.
+
+In a similar manner, we can create an array of, possibly nested, tuples.
+
+```
+ghci> fromList (Z:.2:.3) $ Prelude.zip [1..] ['a'..] :: Array DIM2 (Int,Char)
+Array (Z :. 2 :. 3) [(1,'a'),(2,'b'),(3,'c'),(4,'d'),(5,'e'),(6,'f')]
+```
+
+Again, this is just a trick; Accelerate is internally converting the array of tuples into a tuple of arrays.
 
 
 ### Converting from `Data.IArray`
