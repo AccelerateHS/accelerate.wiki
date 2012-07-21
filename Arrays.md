@@ -1,4 +1,4 @@
-This section covers ways in which to build arrays for use in Accelerate.
+This section covers ways in which to input and build arrays. Programming in Accelerate corresponds to expressing collective operations on arrays of type `Array sh e`. The Array type has two type parameters; `sh` is the shape of the array, the number and extent of each dimension; and `e` to represent the element type of the array.
 
 <h2><a name="array-types" class="anchor" href="#array-types"><span class="mini-icon mini-icon-link"></span></a>Array types</h2>
 
@@ -25,24 +25,18 @@ The supported array element types are members of the `Elt` class, including:
 
 ### Converting from lists
 
-You can create Accelerate arrays in many ways, for example, from a regular
-Haskell list using the following function:
+You can create Accelerate arrays in many ways, for example, from a regular Haskell list using the following function:
 
 ```haskell
 fromList :: (Shape sh, Elt e) => sh -> [e] -> Array sh e
 ```
 
-This will generate a multidimensional array by consuming elements from the list
-and adding them to the array in row-major order --- that is, the right-most
-index of the `Shape` type will change most rapidly.
+This will generate a multidimensional array by consuming elements from the list and adding them to the array in row-major order --- that is, the right-most index of the `Shape` type will change most rapidly.
 
-Note that we will often need to add an explicit type signature to our arrays to
-help the type checker along, unless this can be deduced from the surrounding
-context.
+Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`.
 
 ```
-Prelude Data.Array.Accelerate
-> fromList (Z:.10) [0..]
+ghci> fromList (Z:.10) [1..10]
 
 <interactive>:0:1:
     No instance for (Shape (Z :. head0))
@@ -50,28 +44,28 @@ Prelude Data.Array.Accelerate
     Possible fix: add an instance declaration for (Shape (Z :. head0))
     In the expression: fromList (Z :. 10) [0 .. ]
     In an equation for `it': it = fromList (Z :. 10) [0 .. ]
+```
 
-Prelude Data.Array.Accelerate
-> fromList (Z:.10) [0..] :: Array DIM1 Float
+Oh no! The problem is that `Shape` is not a standard class, so defaulting does not apply. We can fix this by adding an explicit type signature to our array, as it can not be deduced from the surrounding context.
+
+```
+ghci> fromList (Z:.10) [0..] :: Vector Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
-Accelerate will often attempt to intimidate you with scary type errors, but
-persist and ye shall be rewarded.
+Accelerate will often attempt to intimidate you with scary type errors, but persist and you shall be rewarded.
 
-We can also generate multidimensional arrays in this fashion
+Okay, so we have made a vector. We can also generate multidimensional arrays in this fashion, so let's try a matrix:
 
 ```
-Prelude Data.Array.Accelerate
-> fromList (Z:.2:.5) [1,1,1,1,1,2,2,2,2,2] :: Array DIM2 Int
-Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
+ghci> fromList (Z:.3:.5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] :: Array DIM2 Int
+Array (Z :. 3 :. 5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 ```
 
-This creates a two-dimensional array with two rows of five elements each, the
-first row consisting entirely 1's and the second row of 2's.
+This creates a two-dimensional array with three rows of five elements each, by filling elements from the list along the rightmost dimension of the shape first. Internally, the array is really just a vector, and the shape `(Z :. 3 :.5)` tells Accelerate how to interpret the indices.
 
 
-### Converting form `Data.IArray`
+### Converting from `Data.IArray`
 
 Similarly, we can convert immutable arrays directly to Accelerate arrays using
 the following function:
