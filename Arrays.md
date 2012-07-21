@@ -134,7 +134,7 @@ ghci> fromIArary vec :: Vector Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
-Similarly, we can convert multidimensional arrays. For a two-dimensional Accelerate array, the index type of the `IArray` must be `(Int,Int)`. For a three dimensional array, it would be `(Int,Int,Int)`, and so forth.
+Similarly, we can convert multidimensional arrays. For a two-dimensional Accelerate array, the index type of the `IArray` must be `(Int,Int)`. For a three dimensional array it would be `(Int,Int,Int)`, and so forth.
 
 ```
 ghci> let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
