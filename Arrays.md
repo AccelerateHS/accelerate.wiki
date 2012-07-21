@@ -186,10 +186,10 @@ import Data.Array.MArray                        as M
 import Data.Array.Accelerate                    as A
 
 randoms
-  :: forall e. (Variate e, Elt e, MArray IOUArray e IO, IArray UArray e)
-  => GenIO
-  -> Int
-  -> IO (A.Array DIM1 e)
+    :: forall e. (Variate e, Elt e, MArray IOUArray e IO, IArray UArray e)
+    => GenIO
+    -> Int
+    -> IO (A.Array DIM1 e)
 randoms gen n = do
   m     <- M.newArray_ (0,n-1)
   m'    <- fill m 0
