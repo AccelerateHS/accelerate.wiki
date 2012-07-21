@@ -36,7 +36,7 @@ fromList :: (Shape sh, Elt e) => sh -> [e] -> Array sh e
 
 This will generate a multidimensional array by consuming elements from the list and adding them to the array in row-major order --- that is, the right-most index of the `Shape` type will change most rapidly.
 
-Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`.
+Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`. This module exposes all of the functions used to construct programs in Accelerate, including the `fromList` function and constructors for `Shape`s. Lets try and create a vector (one-dimensional array) containing ten elements.
 
 ```disable
 ghci> fromList (Z:.10) [1..10]
