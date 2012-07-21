@@ -5,7 +5,7 @@ This section covers ways in which to build arrays for use in Accelerate.
 Accelerate supports as array elements only simple atomic types, and tuples
 thereof. These element types can be stored efficiently in memory as consecutive
 memory slots without pointers. This feature is important to support backend
-implementations on exotic hardware, such as `accelerate-cuda`.
+implementations on exotic hardware, such as [accelerate-cuda](https://github.com/AccelerateHS/accelerate-cuda).
 
 The supported array element types are members of the `Elt` class, including:
 
