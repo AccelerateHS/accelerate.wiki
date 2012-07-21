@@ -94,13 +94,16 @@ ghci> fromList (Z:.2:.3) $ Prelude.zip [1..] ['a'..] :: Array DIM2 (Int,Char)
 Array (Z :. 2 :. 3) [(1,'a'),(2,'b'),(3,'c'),(4,'d'),(5,'e'),(6,'f')]
 ```
 
-Again, this is just a trick; Accelerate is internally converting the array of tuples into a tuple of arrays.
+Again, this is really just a trick; Accelerate is internally converting the array of tuples into a tuple of arrays.
+
+<center>
+[[/images/matrix-tuple.png|width=480px]]
+</center>
 
 
-### Converting from `Data.IArray`
+### Converting from `Data.Array`
 
-Similarly, we can convert immutable arrays directly to Accelerate arrays using
-the following function:
+Similarly, we can convert immutable arrays defined by the `Data.Array` library (and friends) directly to Accelerate arrays using the following function:
 
 ```haskell
 fromIArray
@@ -115,54 +118,40 @@ fromIArray
      a ix e -> A.Array sh e
 ```
 
-This has a scary type signature, because it mentions some Accelerate internals
-that we can't get our hands on. The `EltRepr` type equality ensures the
-dimensionality of the input `IArray` and output Accelerate array match.
+This has a scary type signature, because it mentions some Accelerate internals that we can't get our hands on. Namely, the `EltRepr` type equality ensures that the dimensionality of the input `IArray` and output Accelerate array match.
 
-In practice satisfying this type signature is quite simple; namely the index
-type `Ix` of our input array must be an `Int`, or a tuple of `Int`'s for
-multidimensional arrays. For singleton arrays, use index type `()'.
+In practice, satisfying this type signature is quite simple; the index type `Ix` of our input array must be an `Int`, or a tuple of `Int`'s for multidimensional arrays. For singleton arrays, use index type `()'.
 
-To convert a one-dimensional `IArray`:
+Lets start by declaring a vector of ten elements using the library `Data.Array.Unboxed`. Note that it is not necessary to use an unboxed array; we can just as easily convert from an `IArray` that uses boxed elements. The only requirement is that the array contain elements that are members of the `Elt` class, so that we know how to represent them in Accelerate.
 
 ```
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> let vec = listArray (0,9) [0..] :: UArray Int Float
-
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> vec
+ghci> let vec = listArray (0,9) [0..] :: UArray Int Float
+ghci> vec
 array (0,9) [(0,0.0),(1,1.0),(2,2.0),(3,3.0),(4,4.0),(5,5.0),(6,6.0),(7,7.0),(8,8.0),(9,9.0)]
+```
 
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> fromIArary vec :: Vector Float
+Note that in contrast to Accelerate, the `array` library uses inclusive indexing, and that both the start and end of the range must be specified. We can then convert this into an Accelerate array using the `fromIArray` function.
+
+```
+ghci> fromIArary vec :: Vector Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
-Similarly, we can convert multidimensional arrays:
+Similarly, we can convert multidimensional arrays. For a two-dimensional Accelerate array, the index type of the IArray must be `(Int,Int)`. For a three dimensional array, it would be `(Int,Int,Int)`, and so forth.
 
 ```
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
-
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> fromIArray mat :: Array DIM2 Int
+ghci> let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
+ghci> fromIArray mat :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 ```
 
-as well as singleton arrays:
+Similarly we can convert a singleton array, where the indexing type of the IArray is `()`.
 
 ```
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> let unit = listArray ((),()) [42] :: UArray () Int
-
-Prelude Data.Array.Unboxed Data.Array.Accelerate
-> fromIArray unit :: Scalar Int
+ghci> let unit = listArray ((),()) [42] :: UArray () Int
+ghci> fromIArray unit :: Scalar Int
 Array Z [42]
 ```
-
-Note that index ranges for `IArray`'s are inclusive in the first and last index,
-whereas Accelerate uses an exclusive final index.
-
 
 ### Converting from `Data.Vector`
 
