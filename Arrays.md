@@ -150,9 +150,14 @@ ghci> fromIArray unit :: Scalar Int
 Array Z [42]
 ```
 
+### Convertiong from `Data.Array.Repa`
+
+In the preceding sections, we introduced ways to input array data into Accelerate. This was achieved using the functions `fromList` and `fromIArray`, to convert from lists and immutable arrays respectively. A separate package, [accelerate-io](http://github.com/AccelerateHS/accelerate-io/), exists which provides efficient conversion routines between a few other data types.
+
 ### Converting from `Data.Vector`
 
-### Convertiong from `Data.Array.Repa`
+The [vector](http://hackage.haskell.org/package/vector) library implements operations on Int-indexed one-dimensional arrays. It includes a powerful loop optimisation framework for efficient single-threaded processing on a CPU.
+
 
 ### Impure arrays
 
