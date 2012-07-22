@@ -184,8 +184,27 @@ toRepa
 
 ### Converting from `Data.Vector`
 
-The [vector](http://hackage.haskell.org/package/vector) library implements operations on Int-indexed one-dimensional arrays. It includes a powerful loop optimisation framework for efficient single-threaded processing on a CPU.
+The [vector](http://hackage.haskell.org/package/vector) library implements operations on Int-indexed one-dimensional arrays. It includes a powerful loop optimisation framework for efficient single-threaded processing on a CPU. The [accelerate-io](https://github.com/AccelerateHS/accelerate-io/) package provides a conversion mechanism from storable vectors into Accelerate arrays.
 
+Conversion from storable vectors into an Accelerate array actually requires a _collection_ of vectors. This is because Accelerate supports arrays of tuples, but there is no standard `Storable` instance for tuples. To begin with, let us present the type of the function that converts the collection of vectors into an Accelerate array, and then we will explain its components.
+
+```haskell
+fromVectors :: (Shape sh, Elt e) => sh -> Vectors (EltRepr e) -> Array sh e
+```
+
+The first parameter `sh` specifies how the one-dimensional vector data will be interpreted as a multidimensional array, where elements will be consumed from the vector in row-major order. The second parameter `Vectors` is a family of types that represents the collection of storable vectors. The structure of this collection of vectors depends upon the element type `e` of the resulting Accelerate array of type `Array sh e`. For example:
+
+  * if `e :: Int`, then `Vectors (EltRepr Int) :: ((), Vector Int)`
+
+  * if `e :: (Double,Float)`, then `Vectors (EltRepr (Double,Float)) :: (((), Vector Double), Vector Float)`
+
+In general, the type of the output element `e` is represented as a set of nested tuples by using `()` and `(,)` as nil and snoc respectively.
+
+Similarly, we can convert an Accelerate array into a collection of storable vectors.
+
+```haskell
+toVectors :: (Shape sh, Elt e) => Array sh e -> Vectors (EltRepr e)
+```
 
 ### Low-level conversions
 
