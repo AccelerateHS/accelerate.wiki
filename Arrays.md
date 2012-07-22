@@ -155,15 +155,12 @@ Array Z [42]
 
 In the preceding sections, we introduced ways to input array data into Accelerate. This was achieved using the functions `fromList` and `fromIArray`, to convert from lists and immutable arrays respectively. A separate package, [accelerate-io](http://github.com/AccelerateHS/accelerate-io/), exists which provides efficient conversion routines between a few other data types.
 
-[Repa](http://hackage.haskell.org/package/repa) is a high-performance parallel array library that targets shared memory multi-CPU systems. It has a similar interface to Accelerate, providing operations over regular, multi-dimensional shape-polymorphic arrays. Repa arrays have a type `Array r sh e`, where in the same way as Accelerate, `sh` encodes the shape and extent of the array in each dimension, and `e` is the type of elements stored in the array. The additional parameter `r` is a representation tag that determines what structure holds the data in memory. The [accelerate-io](http://github.com/AccelerateHS/accelerate-io/) package provides a new representation tag `A`, so that Repa can efficiently use Accelerate arrays to store manifest data. 
+[Repa](http://hackage.haskell.org/package/repa) is a high-performance parallel array library that targets shared memory multi-CPU systems. It has a similar interface to Accelerate, providing operations over regular, multi-dimensional shape-polymorphic arrays. Repa arrays have a type `Array r sh e`, where in the same way as Accelerate, `sh` encodes the shape and extent of the array in each dimension, and `e` is the type of elements stored in the array. The additional parameter `r` is a representation tag that determines what structure holds the data in memory. The accelerate-io package provides a new representation tag `A`, so that Repa can efficiently use Accelerate arrays to store manifest data.
 
 Use of the Repa library proceeds in the usual fashion. To evaluate elements into an Accelerate-backed array, the functions `computeAccS` and `computeAccP` are provided. These are just wrappers around the standard `computeS` and `computeP` functions provided by Repa, that fix the representation tag of the output array.
 
 ```haskell
-computeAccP
-  :: (R.Load r sh e, A.Elt e, Monad m)
-  => R.Array r sh e
-  -> m (R.Array A sh e)
+computeAccP :: (R.Load r sh e, A.Elt e, Monad m) => R.Array r sh e -> m (R.Array A sh e)
 ```
 
 In the above example, because the Accelerate and Repa libraries export similar types, the import of the Repa library has been qualified with `R`, and the Accelerate library qualified `A`. These arrays can then be converted directly into Accelerate-stlye arrays without needing to copy the data into a new array.
