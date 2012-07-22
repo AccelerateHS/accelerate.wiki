@@ -161,27 +161,27 @@ Use of the Repa library proceeds in the usual fashion. To evaluate elements into
 
 ```haskell
 computeAccP
-    :: (R.Load r sh e, A.Elt e, Monad m)
-    => R.Array r sh e
-    -> m (R.Array A sh e)
+  :: (R.Load r sh e, A.Elt e, Monad m)
+  => R.Array r sh e
+  -> m (R.Array A sh e)
 ```
 
 In the above example, because the Accelerate and Repa libraries export similar types, the import of the Repa library has been qualified with `R`, and the Accelerate library qualified `A`. These arrays can then be converted directly into Accelerate-stlye arrays without needing to copy the data into a new array.
 
 ```haskell
 fromRepa
-    :: (Shapes sh sh', A.Elt e)
-    => R.Array A sh e           -- Accelerate-backed Repa array
-    -> A.Array sh' e            -- standard Accelerate array
+  :: (Shapes sh sh', A.Elt e)
+  => R.Array A sh e             -- Accelerate-backed Repa array
+  -> A.Array sh' e              -- standard Accelerate array
 ```
 
 The class `Shapes` merely observes that an n-dimensional Repa array will produce an n-dimensional Accelerate array of the same extent, and vice-versa. Of course, we can also convert an Accelerate array back into a Repa array.
 
 ```haskell
 toRepa
-    :: Shapes sh sh'
-    => A.Array sh' e            -- Accelerate array
-    -> R.Array A sh e           -- Repa array
+  :: Shapes sh sh'
+  => A.Array sh' e              -- Accelerate array
+  -> R.Array A sh e             -- Repa array
 ```
 
 
@@ -219,10 +219,10 @@ import Data.Array.MArray                        as M
 import Data.Array.Accelerate                    as A
 
 randoms
-    :: forall e. (Variate e, Elt e, MArray IOUArray e IO, IArray UArray e)
-    => GenIO
-    -> Int
-    -> IO (A.Array DIM1 e)
+  :: forall e. (Variate e, Elt e, MArray IOUArray e IO, IArray UArray e)
+  => GenIO
+  -> Int
+  -> IO (A.Array DIM1 e)
 randoms gen n = do
   m     <- M.newArray_ (0,n-1)
   m'    <- fill m 0
