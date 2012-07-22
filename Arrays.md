@@ -96,7 +96,7 @@ Again, this is really just a trick; Accelerate is internally converting the arra
 </center>
 
 
-<h3><a name="converting-from-data-array-iarray" class="anchor" href="#converting-from-data-array"><span class="mini-icon mini-icon-link"></span></a>Converting from <code>Data.Array.IArray</code></h3>
+<h3><a name="converting-from-data-array-iarray" class="anchor" href="#converting-from-data-array-iarray"><span class="mini-icon mini-icon-link"></span></a>Converting from <code>Data.Array.IArray</code></h3>
 
 Similarly, we can convert immutable arrays defined by the `Data.Array` library (and friends) directly to Accelerate arrays using the following function:
 
