@@ -21,9 +21,7 @@ The supported array element types are members of the `Elt` class, including:
 Note that `Array` itself is not an allowable element type. There are no nested arrays in Accelerate, regular arrays only!
 
 
-<h2><a name="getting-data-in" class="anchor" href="#getting-data-in"><span class="mini-icon mini-icon-link"></span></a>Getting data in</h2>
-
-### Converting from lists
+<h3><a name="converting-from-lists" class="anchor" href="#converting-from-lists"><span class="mini-icon mini-icon-link"></span></a>Converting from lists</h3>
 
 You can create Accelerate arrays in many ways, for example, from a regular Haskell list using the following function:
 
@@ -98,7 +96,7 @@ Again, this is really just a trick; Accelerate is internally converting the arra
 </center>
 
 
-### Converting from `Data.Array`
+<h3><a name="converting-from-data-array-iarray" class="anchor" href="#converting-from-data-array"><span class="mini-icon mini-icon-link"></span></a>Converting from <code>Data.Array.IArray</code></h3>
 
 Similarly, we can convert immutable arrays defined by the `Data.Array` library (and friends) directly to Accelerate arrays using the following function:
 
@@ -151,7 +149,7 @@ ghci> fromIArray unit :: Scalar Int
 Array Z [42]
 ```
 
-### Convertiong from `Data.Array.Repa`
+<h3><a name="converting-from-data-array-repa" class="anchor" href="#converting-from-data-array-repa"><span class="mini-icon mini-icon-link"></span></a>Converting from <code>Data.Array.Repa</code></h3>
 
 In the preceding sections, we introduced ways to input array data into Accelerate. This was achieved using the functions `fromList` and `fromIArray`, to convert from lists and immutable arrays respectively. A separate package, [accelerate-io](http://github.com/AccelerateHS/accelerate-io/), exists which provides efficient conversion routines between a few other data types.
 
@@ -182,7 +180,7 @@ toRepa
 ```
 
 
-### Converting from `Data.Vector`
+<h3><a name="converting-from-data-vector-storable" class="anchor" href="#converting-from-data-vector-storable"><span class="mini-icon mini-icon-link"></span></a>Converting from <code>Data.Vector.Storable</code></h3>
 
 The [vector](http://hackage.haskell.org/package/vector) library implements operations on Int-indexed one-dimensional arrays. It includes a powerful loop optimisation framework for efficient single-threaded processing on a CPU. The [accelerate-io](https://github.com/AccelerateHS/accelerate-io/) package provides a conversion mechanism from storable vectors into Accelerate arrays.
 
@@ -206,12 +204,12 @@ Similarly, we can convert an Accelerate array into a collection of storable vect
 toVectors :: (Shape sh, Elt e) => Array sh e -> Vectors (EltRepr e)
 ```
 
-### Low-level conversions
+<h3><a name="low-level-conversions" class="anchor" href="#low-level-conversions"><span class="mini-icon mini-icon-link"></span></a>Low-level conversions</h3>
 
 TODO: using the `accelerate-io` package to read from pointers and ByteStrings.
 
 
-### Impure arrays
+<h3><a name="impure-arrays" class="anchor" href="#impure-arrays"><span class="mini-icon mini-icon-link"></span></a>Impure arrays</h3>
 
 On the Haskell side, arrays can be created and operated on in a mutable fashion, using destructive updates as in an imperative language. Once all operations are complete, the mutable array can be frozen and the pure immutable array lifted into Accelerate.
 
