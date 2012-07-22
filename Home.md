@@ -14,6 +14,12 @@
  * [[Arrays]]
   * [Array types](wiki/Arrays#wiki-array-types)
   * [Getting data in](wiki/Arrays#wiki-getting-data-in)
+      * [Lists](wiki/Arrays#wiki-converting-from-lists)
+      * [Data.Array.IArray](wiki/Arrays#wiki-converting-from-data-array-iarray)
+      * [Data.Array.Repa](wiki/Arrays#wiki-converting-from-data-array-repa)
+      * [Data.Vector.Storable](wiki/Arrays#wiki-converting-from-data-vector-storable)
+      * [Low-level conversions](wiki/Arrays#wiki-low-level-conversions)
+      * [Impure arrays](wiki/Arrays#wiki-impure-arrays)
  * [[The Accelerate language]]
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
