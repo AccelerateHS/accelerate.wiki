@@ -102,6 +102,7 @@ Again, this is really just a trick; Accelerate is internally converting the arra
 
 Similarly, we can convert immutable arrays defined by the `Data.Array` library (and friends) directly to Accelerate arrays using the following function:
 
+
 ```haskell
 fromIArray
   :: (IArray a e,
