@@ -154,20 +154,51 @@ Array Z [42]
 
 In the preceding sections, we introduced ways to input array data into Accelerate. This was achieved using the functions `fromList` and `fromIArray`, to convert from lists and immutable arrays respectively. A separate package, [accelerate-io](http://github.com/AccelerateHS/accelerate-io/), exists which provides efficient conversion routines between a few other data types.
 
+[Repa](http://hackage.haskell.org/package/repa) is a high-performance parallel array library that targets shared memory multi-CPU systems. It has a similar interface to Accelerate, providing operations over regular, multi-dimensional shape-polymorphic arrays. Repa arrays have a type `Array r sh e`, where in the same way as Accelerate, `sh` encodes the shape and extent of the array in each dimension, and `e` is the type of elements stored in the array. The additional parameter `r` is a representation tag that determines what structure holds the data in memory. The [accelerate-io](http://github.com/AccelerateHS/accelerate-io/) package provides a new representation tag `A`, so that Repa can efficiently use Accelerate arrays to store manifest data. 
+
+Use of the Repa library proceeds in the usual fashion. To evaluate elements into an Accelerate-backed array, the functions `computeAccS` and `computeAccP` are provided. These are just wrappers around the standard `computeS` and `computeP` functions provided by Repa, that fix the representation tag of the output array.
+
+```haskell
+computeAccP
+    :: (R.Load r sh e, A.Elt e, Monad m)
+    => R.Array r sh e
+    -> m (R.Array A sh e)
+```
+
+In the above example, because the Accelerate and Repa libraries export similar types, the import of the Repa library has been qualified with `R`, and the Accelerate library qualified `A`. These arrays can then be converted directly into Accelerate-stlye arrays without needing to copy the data into a new array.
+
+```haskell
+fromRepa
+    :: (Shapes sh sh', A.Elt e)
+    => R.Array A sh e           -- Accelerate-backed Repa array
+    -> A.Array sh' e            -- standard Accelerate array
+```
+
+The class `Shapes` merely observes that an n-dimensional Repa array will produce an n-dimensional Accelerate array of the same extent, and vice-versa. Of course, we can also convert an Accelerate array back into a Repa array.
+
+```haskell
+toRepa
+    :: Shapes sh sh'
+    => A.Array sh' e            -- Accelerate array
+    -> R.Array A sh e           -- Repa array
+```
+
+
 ### Converting from `Data.Vector`
 
 The [vector](http://hackage.haskell.org/package/vector) library implements operations on Int-indexed one-dimensional arrays. It includes a powerful loop optimisation framework for efficient single-threaded processing on a CPU.
 
 
+### Low-level conversions
+
+TODO: using the `accelerate-io` package to read from pointers and ByteStrings.
+
+
 ### Impure arrays
 
-On the Haskell side, arrays can be created and operated on in a mutable fashion,
-using destructive updates as in an imperative language. Once all operations are
-complete, the mutable array can be frozen and the pure immutable array lifted
-into Accelerate.
+On the Haskell side, arrays can be created and operated on in a mutable fashion, using destructive updates as in an imperative language. Once all operations are complete, the mutable array can be frozen and the pure immutable array lifted into Accelerate.
 
-Mutable arrays combined with freezing are quite useful for initialising arrays
-using data from the outside world.
+Mutable arrays combined with freezing are quite useful for initialising arrays using data from the outside world.
 
 For example, to fill an array we:
 
@@ -175,8 +206,7 @@ For example, to fill an array we:
  * destructively update the cells using a generator function
  * freeze the `IArray` and convert to an Accelerate array
 
-Here we initialise a mutable unboxed vector, fill it with randomly generated
-values, then convert the result into an Accelerate array.
+Here we initialise a mutable unboxed vector, fill it with randomly generated values, then convert the result into an Accelerate array.
 
 ```haskell
 {-# LANGUAGE BangPatterns, FlexibleContexts, ScopedTypeVariables #-}
@@ -205,10 +235,5 @@ randoms gen n = do
       | otherwise = M.unsafeFreeze m
 ```
 
-Note that in this example you will want to compile with optimisations, otherwise
-`unsafeFreeze` will lead to stack overflow for large arrays.
+Note that in this example you will want to compile with optimisations, otherwise `unsafeFreeze` will lead to stack overflow for large arrays.
 
-
-<h2><a name="low-level-conversions" class="anchor" href="#low-level-conversions"><span class="mini-icon mini-icon-link"></span></a>Low-level conversions</h2>
-
-TODO: using the `accelerate-io` package to read from pointers and ByteStrings.
