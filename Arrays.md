@@ -35,7 +35,7 @@ This will generate a multidimensional array by consuming elements from the list 
 
 Let us try that. Start `ghci` and import the module `Data.Array.Accelerate`. This module exposes all of the functions used to construct programs in Accelerate, including the `fromList` function and constructors for `Shape`. Lets try and create a vector (one-dimensional array) containing ten elements.
 
-```none
+```
 ghci> fromList (Z:.10) [1..10]
 
 <interactive>:0:1:
@@ -48,7 +48,7 @@ ghci> fromList (Z:.10) [1..10]
 
 Oh no! The problem is that `Shape` is not a standard class, so defaulting does not apply. We can fix this by adding an explicit type signature to our array, as it can not be deduced from the surrounding context.
 
-```none
+```
 ghci> fromList (Z:.10) [0..] :: Vector Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
@@ -57,7 +57,7 @@ Accelerate will often attempt to intimidate you with scary type errors, but pers
 
 Okay, so we have made a vector. We can also generate multidimensional arrays in this fashion, so let's try a matrix:
 
-```none
+```
 ghci> fromList (Z:.3:.5) [1..] :: Array DIM2 Int
 Array (Z :. 3 :. 5) [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 ```
@@ -70,7 +70,7 @@ This creates a two-dimensional array with three rows of five elements each, by f
 
 We can also index a specific element out of the array. Note that array indices start counting from zero!
 
-```none
+```
 ghci> let mat = fromList (Z:.3:.5) [1..] :: Array DIM2 Int
 ghci> indexArray mat (Z:.2:.1)
 12
@@ -86,7 +86,7 @@ Of course, internally the array is really just a vector, and the shape `(Z :. 3 
 
 In a similar manner, we can create an array of, possibly nested, tuples.
 
-```none
+```
 ghci> fromList (Z:.2:.3) $ Prelude.zip [1..] ['a'..] :: Array DIM2 (Int,Char)
 Array (Z :. 2 :. 3) [(1,'a'),(2,'b'),(3,'c'),(4,'d'),(5,'e'),(6,'f')]
 ```
@@ -122,7 +122,7 @@ In practice, satisfying this type signature is quite simple; the index type `Ix`
 
 Lets start by declaring a vector of ten elements using the library `Data.Array.Unboxed`. Note that it is not necessary to use an unboxed array; we can just as easily convert from an `IArray` that uses boxed elements. The only requirement is that the array contain elements that are members of the `Elt` class, so that we know how to represent them in Accelerate.
 
-```none
+```
 ghci> let vec = listArray (0,9) [0..] :: UArray Int Float
 ghci> vec
 array (0,9) [(0,0.0),(1,1.0),(2,2.0),(3,3.0),(4,4.0),(5,5.0),(6,6.0),(7,7.0),(8,8.0),(9,9.0)]
@@ -130,14 +130,14 @@ array (0,9) [(0,0.0),(1,1.0),(2,2.0),(3,3.0),(4,4.0),(5,5.0),(6,6.0),(7,7.0),(8,
 
 Note that in contrast to Accelerate, the `array` library uses inclusive indexing, and that both the start and end of the range must be specified. We can then convert this into an Accelerate array using the `fromIArray` function.
 
-```none
+```
 ghci> fromIArary vec :: Vector Float
 Array (Z :. 10) [0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0]
 ```
 
 Similarly, we can convert multidimensional arrays. For a two-dimensional Accelerate array, the index type of the `IArray` must be `(Int,Int)`. For a three dimensional array it would be `(Int,Int,Int)`, and so forth.
 
-```none
+```
 ghci> let mat = listArray ((0,0), (1,4)) [1,1,1,1,1,2,2,2,2,2] :: UArray (Int,Int) Int
 ghci> fromIArray mat :: Array DIM2 Int
 Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
@@ -145,7 +145,7 @@ Array (Z :. 2 :. 5) [1,1,1,1,1,2,2,2,2,2]
 
 At a final example, we can also convert a singleton array, where the indexing type of the `IArray` is `()`.
 
-```none
+```
 ghci> let unit = listArray ((),()) [42] :: UArray () Int
 ghci> fromIArray unit :: Scalar Int
 Array Z [42]
