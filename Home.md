@@ -24,3 +24,4 @@
  * [[Troubleshooting]]
   * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
  * [[Developer's Guide]]
+ * [[Release Procedure]]
