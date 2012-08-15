@@ -25,3 +25,8 @@
   * [Importing and running](wiki/Troubleshooting#wiki-importing-and-running)
  * [[Developer's Guide]]
  * [[Release Procedure]]
+
+
+## External resources
+
+ * Simon Marlow recently taught a course on parallel & concurrent programming in Haskell at the _EDF/CEA/INRIA Summer School 2012, "Functional Programming for Parallel and Concurrent Applications"_. One of the lectures teaches GPU programming using Accelerate; check out his [slides](http://community.haskell.org/~simonmar/slides/cadarache2012/7 - accelerate.pdf) and accompanying [exercises](http://community.haskell.org/~simonmar/lab-exercises-cadarache.pdf) (page 14 onwards).
