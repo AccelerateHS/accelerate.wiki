@@ -26,9 +26,11 @@ Last updated 2013-02-13. Code available [here](benchmarks/dotp.zip).
 
 The Black-Scholes algorithm is a partial differential equation for modelling the evolution of a stock option price under certain assumptions. The following compares Accelerate to a reference implementation from NVIDIA's CUDA SDK.
 
+<center>
+[[images/black-scholes.png|width=500px]]
+</center>
 
-
-Last updated 2013-02-13. Code available here.
+Last updated 2013-02-13. Code available [here](benchmarks/black-scholes.zip).
 
 
 <h2><a name="n-body-simulation" class="anchor" href="#n-body-simulation"><span class="mini-icon mini-icon-link"></span></a>N-Body simulation</h2>
