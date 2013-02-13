@@ -29,9 +29,9 @@
 ## Benchmarks
 
  * [CUDA](wiki/CUDA-Benchmarks)
-  * [Dot product](wiki/CUDA-Benchmarks#dot-product)
-  * [Black-Scholes option pricing](wiki/CUDA-Benchmarks#black-scholes-option-pricing)
-  * [N-Body simulation](wiki/CUDA-Benchmarks#n-body-simulation)
+  * [Dot product](wiki/CUDA-Benchmarks#wiki-dot-product)
+  * [Black-Scholes option pricing](wiki/CUDA-Benchmarks#wiki-black-scholes-option-pricing)
+  * [N-Body simulation](wiki/CUDA-Benchmarks#wiki-n-body-simulation)
 
 
 ## External resources
