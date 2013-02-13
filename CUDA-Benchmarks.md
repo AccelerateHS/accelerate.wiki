@@ -6,7 +6,9 @@ This page lists some micro benchmarks of the [Accelerate CUDA](https://github.co
   * Mac OS X 10.8.2
   * CUDA release 5.0, driver version 5.0.37
 
-Unless noted reported times include standard runtime overheads such as kernel loading, memory transfer, and so on. Implementations are made as similar as possible to each other, except where noted. Measurements are taken using [criterion](http://hackage.haskell.org/package/criterion).
+Reported times include standard runtime overheads such as kernel loading, memory transfer, and so on. Implementations are made as similar as possible to each other, except where noted. Measurements are taken using [criterion](http://hackage.haskell.org/package/criterion).
+
+Note that the Accelerate CUDA memory manager caches arrays on the device, so times do not include the transfer of input arrays to the device, only the retrieval of results back to the host. The plain CUDA test programs have been made to match this behaviour.
 
 
 <h2><a name="dot-product" class="anchor" href="#dot-product"><span class="mini-icon mini-icon-link"></span></a>Dot product</h2>
