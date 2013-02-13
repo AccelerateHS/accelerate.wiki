@@ -35,10 +35,14 @@ Last updated 2013-02-13. Code available [here](benchmarks/black-scholes.zip).
 
 <h2><a name="n-body-simulation" class="anchor" href="#n-body-simulation"><span class="mini-icon mini-icon-link"></span></a>N-Body simulation</h2>
 
+_These results are preliminary._
+
 The n-body simulation models the evolution of a system of _n_ bodies in which each body continually interacts with each other body. A familiar example is an astrophysical simulation in which each body interacts via gravitational acceleration. The following reports for a naïve all-pairs approach to the simulation (complexity _O(n<sup>2</sup>)_) using Accelerate and the example simulation from NVIDIA's CUDA SDK.
 
-**NOTE:** It appears that the simulations differ slightly: Accelerate takes into account the mass of each particle, whereas NVIDIA's solution does not. This has implications for bandwidth requirements, register pressure, thread occupancy, and so on.
+**NOTE:** It appears that the simulations differ slightly: Accelerate takes into account the mass of each particle, whereas NVIDIA's solution does not. This has implications for bandwidth requirements, register pressure, thread occupancy, and so on. Additionally the benchmark frameworks may not be measuring the same thing, such as the time to transfer results back to the host.
 
+<center>
+[[images/nbody.png|width=500px]]
+</center>
 
-
-Last updated 2013-02-13. Code available here.
+Last updated 2013-02-13. Examples run directly from the CUDA SDK and [accelerate-examples](https://github.com/AccelerateHS/accelerate-examples).
