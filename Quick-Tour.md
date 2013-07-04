@@ -19,7 +19,7 @@ Installing Accelerate on Mac OS X and various \*nix-like platforms should be fai
 
 <b>Installing Accelerate-cuda on Windows</b>
 Update 4.7.2013
-See: [How to install in Windows](https://github.com/AccelerateHS/accelerate/wiki/Installing-Accelerate-CUDA-on-Windows)
+See: [How to install on Windows](https://github.com/AccelerateHS/accelerate/wiki/Installing-Accelerate-CUDA-on-Windows)
 
 
 
