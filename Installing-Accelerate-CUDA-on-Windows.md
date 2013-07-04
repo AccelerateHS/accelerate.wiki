@@ -40,7 +40,7 @@ cd ../accelerate-cuda-0.13.0.3/
 # Edit accelerate-cuda.cabal thus:  cuda                    >= 0.5  && \lte; 6.0
 # Also needs recent edits to process calls in Compile.hs this
 # Comment out lines 537 - 544
-# Line 474: pid 'lte;-' return 9999 -- getProcessID
+# Line 474: pid 'lt;'- return 9999 -- getProcessID
 # Line 512: change to "waitForProcess pid"
 mkdir -p /tmp/accelerate-cuda-9999   
 cabal install  --extra-include-dirs=/c/CUDA/v5.0/include/ --extra-lib-dirs=/c/CUDA/v5.0/lib/Win32/ --force-reinstalls --reinstall
