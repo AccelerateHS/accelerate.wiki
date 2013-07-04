@@ -17,6 +17,12 @@ The Accelerate package is currently available from:
 
 Installing Accelerate on Mac OS X and various \*nix-like platforms should be fairly painless. On the other hand, the installer is largely untested on Windows. However, there are no technical reasons why Accelerate will not work, so if you have a Windows machine (as I do not) and are willing to help, please [contact] me.
 
+<b>Installing Accelerate-cuda on Windows</b>
+Update 4.7.2013
+See: [How to install in Windows](https://github.com/AccelerateHS/accelerate/wiki/Installing-Accelerate-CUDA-on-Windows)
+
+
+
 To install Accelerate with the CUDA backend, you will first need to install the [CUDA](http://developer.nvidia.com/cuda-downloads) driver and developer toolkit. Accelerate is currently being developed with version 4.0 of the toolkit, but other versions may work as well. Assuming the default installation prefix of `/usr/local/cuda`, after installing the CUDA SDK:
 
   * make sure your `PATH` includes `/usr/local/cuda/bin`
