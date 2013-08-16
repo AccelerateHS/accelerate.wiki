@@ -36,6 +36,8 @@
 
 ## External resources
 
+ * Simon Marlow's book [Parallel and Concurrent Programming in Haskell](http://shop.oreilly.com/product/0636920026365.do) contains a chapter on Accelerate.
+
  * Simon Marlow recently taught a course on parallel & concurrent programming in Haskell at the _EDF/CEA/INRIA Summer School 2012, "Functional Programming for Parallel and Concurrent Applications"_. One of the lectures teaches GPU programming using Accelerate; check out his [slides](http://community.haskell.org/~simonmar/slides/cadarache2012/7 - accelerate.pdf) and accompanying [exercises](http://community.haskell.org/~simonmar/lab-exercises-cadarache.pdf) (page 14 onwards).
 
  * Ryan Newton describes the [meta-par](http://hackage.haskell.org/package/meta-par) library, and how to use Accelerate as part of a parallel program that uses both the CPU and GPU. See his blog post [here](http://parfunk.blogspot.com.au/2012/05/how-to-write-hybrid-cpugpu-programs.html).
