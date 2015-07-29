@@ -38,6 +38,7 @@ Provided the chunk size is less than the height of the array, we can always copy
 Take this different example. Supposing the chunk size contained 7 subarrays, we would need to transfer the first and second chunks as shown in these diagrams.
 
 ![](https://docs.google.com/drawings/d/17NSw8SNYCVOozQ0BBBypAc8J9FRbJAsJuUm_VmJMb34/pub?w=283&amp;h=125)
+
 ![](https://docs.google.com/drawings/d/1nAGGTD8I-6cTN3ULv-tJAQf9tYg-HH-80A9sjhc-n3o/pub?w=283&amp;h=125)
 
 In general, our chunks will always contain three components, which we'll call the head, body, and tail. Each of these need to be transferred separately. In addition, the body is not always in the form we want it. It is entirely possible that it will straddle two whole columns, as in the 2nd chunk. Because our nested array representation is all subarrays concatenated along the outer dimension, transferring the body is going to produce an incorrect ordering. This is trivially solved by an extra permutation, which, if fused into the rest of the computation, should not cause any more overhead than needed.
