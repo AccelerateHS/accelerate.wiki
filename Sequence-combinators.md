@@ -1,5 +1,113 @@
 # The AST #
 
+### Sequence AST nodes ###
+
+TODO: Why?
+
+Here are the new proposed set of sequence combinators, with some new helper structures. See [here](https://github.com/robeverest/accelerate/blob/streaming/Data/Array/Accelerate/AST.hs) for a complete version of AST.hs with comments.
+
+```haskell
+
+data Producer index acc aenv a where
+
+  Pull         :: Arrays a
+               => Source a
+               -> Producer index acc aenv a
+
+  Subarrays    :: (Shape sh, Elt e, sh :<= DIM3)
+               -> Producer index acc aenv (Array sh e)
+
+  Produce      :: Arrays a
+               => Limit acc aenv a
+               -> PreOpenAfun acc aenv (index -> a)
+               -> Producer index acc aenv a
+
+  MapAccumFlat :: (Arrays a, Shape sh, Elt e, Shape sh', Elt e')
+               => PreOpenAfun acc aenv (a -> Vector sh -> Vector e -> (a, Vector sh', Vector e'))
+               -> acc aenv a
+               -> Idx aenv (Array sh e)
+               -> Producer index acc aenv (Array sh' e')
+
+  ProduceAccum :: (Arrays a, Arrays b)
+               => Limit acc aenv Int
+               -> PreOpenAfun acc aenv (index -> b -> (a, b))
+               -> acc aenv b
+               -> Producer index acc aenv a
+
+
+data Consumer index acc aenv a where
+
+  FoldSeqFlatten :: (Arrays a, Shape sh, Elt e)
+                 => PreOpenAfun acc aenv (a -> Vector sh -> Vector e -> a)
+                 -> acc aenv a
+                 -> Idx aenv (Array sh e)
+                 -> Consumer index acc aenv a
+
+  Iterate        :: Arrays a
+                 => Limit acc aenv Int
+                 -> PreOpenAfun acc aenv (index -> a -> a)
+                 -> acc aenv a
+                 -> Consumer index acc aenv a
+
+  Stuple         :: (Arrays a, IsAtuple a)
+                 => Atuple (Consumer index acc aenv) (TupleRepr a)
+                 -> Consumer index acc aenv a
+
+data Source a where
+
+  List      :: Arrays a
+            => [a]
+            -> Source a
+
+  RegularList :: (Shape sh, Elt e)
+              => sh
+              -> [Array sh e]
+              -> Source (Array sh e)
+
+data Limit acc aenv a where
+
+  Infinite :: Limit acc aenv a
+
+  Sized    :: PreExp acc aenv Int
+           -> Limit acc aenv a
+
+  Minimum  :: SubEnv aenv
+           -> Limit acc aenv c
+
+```
+
+The following table indicates at what stages of the pipeline these AST nodes will actually occur as well as if they can be vectorised. As can be seen, after vectorisation we have an almost entirely different syntax.
+
+Combinator     | Pre-vectorisation | Post-vectorisation | Vectorisable
+----------     | ----------------- | ------------------ | ------------ 
+Pull           | ✔️                 | ✔️                  | ✔️
+SubArrays      | ✔️                 |                    | ✔️
+Produce        | ✔️                 |                    | ️✔️
+MapAccumFlat   | ✔️                 |                    | ️✔️*
+ProduceAccum   |                   | ✔️                  |
+FoldSeqFlatten | ✔️                 |                    | ️✔️*
+Iterate        |                   | ✔️                  |
+Stuple         | ✔️                 | ✔️                  | ️✔️
+
+\* These combinators are vectorisable in as much as the functions they contain are already take whole chunks as arguments. 
+
+Ideally, we'd like to capture the which stage of the pipeline certain operations can be expected in the type, as described in [#220](https://github.com/AccelerateHS/accelerate/issues/220).
+
+Conspicuously absent are operations like `MapSeq` and `ZipWithSeq`. Both of these can be implemented in terms of `Produce`, so there's not really any benefit to having them cluttering up the AST definition. 
+
+### Acc AST nodes ###
+
+We also introduce this array operation. See below for why.
+
+```haskell
+  Subarray    :: (Shape sh, Elt e)
+              => Exp aenv sh              -- index of subarray                                
+              -> Exp aenv sh              -- extent of subarray                     
+              -> Array sh e
+              -> PreOpenAcc acc aenv arrs 
+```
+
+It's tempting to think that we could get rid of `Subarrays` and just use a combination of `Produce` and `Subarray`. However, `Subarray` is not actually vectorisable. We generate `SubArray` during vectorisation, but it should not occur before.
 
 # Data transfer #
 
