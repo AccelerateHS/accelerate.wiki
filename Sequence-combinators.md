@@ -99,7 +99,7 @@ FoldSeqFlatten | ✔️                 |                    | ️✔️*
 Iterate        |                   | ✔️                  |
 Stuple         | ✔️                 | ✔️                  | ️✔️
 
-\* These combinators are vectorisable in as much as the functions they contain are already take whole chunks as arguments. 
+\* These combinators are vectorisable in as much as the functions they contain already take whole chunks as arguments. 
 
 Ideally, we'd like to capture the which stage of the pipeline certain operations can be expected in the type, as described in [#220](https://github.com/AccelerateHS/accelerate/issues/220).
 
