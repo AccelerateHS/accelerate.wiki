@@ -1,8 +1,18 @@
+Currently, streaming in Accelerate, as described [here](https://www.cse.unsw.edu.au/~chak/papers/acc-seq.pdf) and implemented in the `streaming` branch, suffers from a few major drawbacks.
+  
+  * We're very limited in what we can express. There is of course the regularity constraint, but even if we accept that restriction for now, there are still other needless restrictions like sequence length, etc.
+
+  * Since adding support for sequence fusion, the AST has become quite complex. A large part of this is because we maintain a second environment for sequences instead of using the array environment.  
+
+  * There is a lot of working being done in the CUDA backend to support sequence execution. Ideally, we should be doing as much as possible in the frontend. 
+
+  * Communication and computation doesn't overlap even though there is no real reason it shouldn't.
+
+  * Our ability to stream data from host memory is very limited. Most of this is CUDA's fault, but we can do a little better, as described below.
+ 
 # The AST #
 
 ### Sequence AST nodes ###
-
-TODO: Why?
 
 Here are the new proposed set of sequence combinators, with some new helper structures. See [here](https://github.com/robeverest/accelerate/blob/streaming/Data/Array/Accelerate/AST.hs) for a complete version of AST.hs with comments.
 
