@@ -9,6 +9,8 @@ Currently, streaming in Accelerate, as described [here](https://www.cse.unsw.edu
   * Communication and computation doesn't overlap even though there is no real reason it shouldn't.
 
   * Our ability to stream data from host memory is very limited. Most of this is CUDA's fault, but we can do a little better, as described below.
+
+  * We don't have an efficient implementation of `fromSeq`. Currently we rely on `(++)`, but that results in O(n^2) complexity when used to concatenate many arrays. 
  
 # The AST #
 
@@ -119,6 +121,31 @@ We also introduce this array operation. See below for why.
 
 It's tempting to think that we could get rid of `Subarrays` and just use a combination of `Produce` and `Subarray`. However, `Subarray` is not actually vectorisable. We generate `SubArray` during vectorisation, but it should not occur before.
 
+### Exp AST nodes ###
+
+Because our nested array representation, we had to add `IndexTrans` to the `streaming` branch, which looks like this:
+
+```haskell
+IndexTrans :: Shape sl
+           => PreOpenExp acc env aenv sl
+           -> PreOpenExp acc env aenv sl 
+```
+
+Given a shape, it yields the transpose of that shape, essentially reversing the order of the dimensions. The reason we had to do this was we encountered the problem of needing to get the outermost dimension or all dimensions except the outermost (i.e. `indexLast` and `indexInit`). Rather than just adding these two as primitives, it made more sense to add `IndexTrans` as it also has the benefit of letting us write a rank polymorphic array transpose and slice along the outer dimension.
+
+If we don't have an explicit `toSeq` AST node, as is proposed above, we also need to add something along the lines of,
+
+```haskell
+  ToSlice       :: (Shape sh, Elt slix)
+                => SliceIndex (EltRepr slix) sl co (EltRepr sh)
+                -> PreOpenExp acc env aenv slix
+                -> PreOpenExp acc env aenv sh
+                -> PreOpenExp acc env aenv Int
+                -> PreOpenExp acc env aenv slix
+```
+
+This essentially allows us to go from a the linear index of a slice in an array to the the actual slice index.
+
 # Data transfer #
 
 We are very limited in the way we can stream data from host memory into the device. If we are performing a natural sequence computation (elements are computed one at a time, not in chunks), it's fairly straightforward. However, if we want to perform a chunked sequence computation, we need to transfer the data in bulk.
@@ -165,6 +192,12 @@ Using this technique we can always do a chunked transfer in at most 3 `memcpy`s 
 
 In the case of 3 dimensional arrays, this technique requires 5 `memcpy`s and 3 permutations. Conceptually, it should generalize to any dimension, but I don't think there is any benefit in trying to write a rank polymorphic implementation due to CUDA's restrictions.
 
+This technique should also for loading subarrays in row-major order as well. The only difference being that head, body and tail will all need to be permuted.
+
 ### Implementation
 
 TODO: Backend is oblivious. Algorithm is implemented in accelerate and injected during vectorisation.
+
+# Type Representation #
+
+TODO
