@@ -116,7 +116,7 @@ We also introduce this array operation. See below for why.
               => PreExp acc aenv sh                             -- index of subarray
               -> PreExp acc aenv sh                             -- extent of subarray
               -> Array sh e
-              -> PreOpenAcc acc aenv arrs
+              -> PreOpenAcc acc aenv (Array sh e)
 ```
 
 It's tempting to think that we could get rid of `Subarrays` and just use a combination of `Produce` and `Subarray`. However, `Subarray` is not actually vectorisable. We generate `SubArray` during vectorisation, but it should not occur before.
