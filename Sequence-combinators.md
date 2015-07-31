@@ -41,7 +41,7 @@ data Producer index acc aenv a where
                -> Producer index acc aenv (Array sh' e')
 
   ProduceAccum :: (Arrays a, Arrays b)
-               => Limit acc aenv Int
+               => Limit acc aenv a
                -> PreOpenAfun acc aenv (index -> b -> (a, b))
                -> acc aenv b
                -> Producer index acc aenv a
@@ -56,7 +56,7 @@ data Consumer index acc aenv a where
                  -> Consumer index acc aenv a
 
   Iterate        :: Arrays a
-                 => Limit acc aenv Int
+                 => Limit acc aenv a
                  -> PreOpenAfun acc aenv (index -> a -> a)
                  -> acc aenv a
                  -> Consumer index acc aenv a
@@ -113,10 +113,10 @@ We also introduce this array operation. See below for why.
 
 ```haskell
   Subarray    :: (Shape sh, Elt e)
-              => Exp aenv sh              -- index of subarray                                
-              -> Exp aenv sh              -- extent of subarray                     
+              => PreExp acc aenv sh                             -- index of subarray
+              -> PreExp acc aenv sh                             -- extent of subarray
               -> Array sh e
-              -> PreOpenAcc acc aenv arrs 
+              -> PreOpenAcc acc aenv arrs
 ```
 
 It's tempting to think that we could get rid of `Subarrays` and just use a combination of `Produce` and `Subarray`. However, `Subarray` is not actually vectorisable. We generate `SubArray` during vectorisation, but it should not occur before.
