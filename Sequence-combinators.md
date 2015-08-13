@@ -19,7 +19,6 @@ Currently, streaming in Accelerate, as described [here](https://www.cse.unsw.edu
 Here are the new proposed set of sequence combinators, with some new helper structures. See [here](https://github.com/robeverest/accelerate/blob/streaming/Data/Array/Accelerate/AST.hs) for a complete version of AST.hs with comments.
 
 ```haskell
-
 data Producer index acc aenv a where
 
   Pull         :: Arrays a
@@ -27,36 +26,37 @@ data Producer index acc aenv a where
                -> Producer index acc aenv a
 
   Subarrays    :: (Shape sh, Elt e, sh :<= DIM3)
+               => PreExp acc aenv sh          
+               -> Array sh e                  
                -> Producer index acc aenv (Array sh e)
 
   Produce      :: Arrays a
-               => Limit acc aenv a
+               => Maybe (PreExp acc aenv Int)     
                -> PreOpenAfun acc aenv (index -> a)
                -> Producer index acc aenv a
 
   MapAccumFlat :: (Arrays a, Shape sh, Elt e, Shape sh', Elt e')
                => PreOpenAfun acc aenv (a -> Vector sh -> Vector e -> (a, Vector sh', Vector e'))
                -> acc aenv a
-               -> Idx aenv (Array sh e)
+               -> acc aenv (Array sh e)
                -> Producer index acc aenv (Array sh' e')
 
   ProduceAccum :: (Arrays a, Arrays b)
-               => Limit acc aenv a
+               => Maybe (PreExp acc aenv Int)
                -> PreOpenAfun acc aenv (index -> b -> (a, b))
                -> acc aenv b
                -> Producer index acc aenv a
-
 
 data Consumer index acc aenv a where
 
   FoldSeqFlatten :: (Arrays a, Shape sh, Elt e)
                  => PreOpenAfun acc aenv (a -> Vector sh -> Vector e -> a)
                  -> acc aenv a
-                 -> Idx aenv (Array sh e)
+                 -> acc aenv (Array sh e)
                  -> Consumer index acc aenv a
 
   Iterate        :: Arrays a
-                 => Limit acc aenv a
+                 => Maybe (PreExp acc aenv Int)
                  -> PreOpenAfun acc aenv (index -> a -> a)
                  -> acc aenv a
                  -> Consumer index acc aenv a
@@ -67,25 +67,16 @@ data Consumer index acc aenv a where
 
 data Source a where
 
+
   List      :: Arrays a
             => [a]
             -> Source a
+
 
   RegularList :: (Shape sh, Elt e)
               => sh
               -> [Array sh e]
               -> Source (Array sh e)
-
-data Limit acc aenv a where
-
-  Infinite :: Limit acc aenv a
-
-  Sized    :: PreExp acc aenv Int
-           -> Limit acc aenv a
-
-  Minimum  :: SubEnv aenv
-           -> Limit acc aenv c
-
 ```
 
 The following table indicates at what stages of the pipeline these AST nodes will actually occur as well as if they can be vectorised. As can be seen, after vectorisation we have an almost entirely different syntax.
@@ -123,7 +114,7 @@ It's tempting to think that we could get rid of `Subarrays` and just use a combi
 
 ### Exp AST nodes ###
 
-Because our nested array representation, we had to add `IndexTrans` to the `streaming` branch, which looks like this:
+Because of our nested array representation, we had to add `IndexTrans` to the `streaming` branch, which looks like this:
 
 ```haskell
 IndexTrans :: Shape sl
@@ -155,7 +146,7 @@ Currently, our "use-lazy" optimisation allows us to load many slices of an array
   *  We can only load slices of an array, not subarrays. For example, it would be nice to be able split a matrix up into submatrices.
   * CUDA has a maximum pitch (the width of the source array) for all its strided copy functions. This seems to be 2GB on most hardware.
 
-The basic idea for fixing this is to introduce a new sequence operation:
+The basic idea for fixing this, at least in part, is to introduce a new sequence operation:
 
 ```haskell
 subarrays :: (Shape sh, Elt e, sh :<= DIM3)
@@ -190,7 +181,7 @@ In general, our chunks will always contain three components, which we'll call th
 
 Using this technique we can always do a chunked transfer in at most 3 `memcpy`s and with one potential permutation. Slicing up an array is simply a more specific form of subarray extraction, so this subsumes that (at least for arrays of DIM3 or lower).
 
-In the case of 3 dimensional arrays, this technique requires 5 `memcpy`s and 3 permutations. Conceptually, it should generalize to any dimension, but I don't think there is any benefit in trying to write a rank polymorphic implementation due to CUDA's restrictions.
+In the case of 3 dimensional arrays, this technique requires 5 `memcpy`s and 3 permutations. Conceptually, it should generalize to any dimension, but I (Rob) don't think there is any benefit in trying to write a rank polymorphic implementation due to CUDA's restrictions.
 
 This technique should also for loading subarrays in row-major order as well. The only difference being that head, body and tail will all need to be permuted.
 
