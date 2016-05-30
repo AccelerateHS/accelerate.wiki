@@ -20,7 +20,6 @@ Here are the new proposed set of sequence combinators, with some new helper stru
 
 ```haskell
 data Producer index acc aenv a where
-
   Pull         :: Arrays a
                => Source a
                -> Producer index acc aenv a
@@ -48,7 +47,6 @@ data Producer index acc aenv a where
                -> Producer index acc aenv a
 
 data Consumer index acc aenv a where
-
   FoldSeqFlatten :: (Arrays a, Shape sh, Elt e)
                  => PreOpenAfun acc aenv (a -> Vector sh -> Vector e -> a)
                  -> acc aenv a
@@ -66,8 +64,6 @@ data Consumer index acc aenv a where
                  -> Consumer index acc aenv a
 
 data Source a where
-
-
   List      :: Arrays a
             => [a]
             -> Source a
@@ -123,6 +119,8 @@ IndexTrans :: Shape sl
 ```
 
 Given a shape, it yields the transpose of that shape, essentially reversing the order of the dimensions. The reason we had to do this was we encountered the problem of needing to get the outermost dimension or all dimensions except the outermost (i.e. `indexLast` and `indexInit`). Rather than just adding these two as primitives, it made more sense to add `IndexTrans` as it also has the benefit of letting us write a rank polymorphic array transpose and slice along the outer dimension.
+
+> TLM @robeverest: it sounded like you needed something [like this](https://github.com/AccelerateHS/accelerate-llvm/blob/07d3d74fb95fc0dcbe23d554e2de0d8f7095257a/accelerate-llvm/Data/Array/Accelerate/LLVM/CodeGen/Stencil.hs#L279)?
 
 If we don't have an explicit `toSeq` AST node, as is proposed above, we also need to add something along the lines of,
 
